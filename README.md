@@ -1,75 +1,91 @@
 # 🎮 PromoHunt
 
-> Proyecto formativo SENA · ADSO · 2026
-> Plataforma web de descuentos y ofertas en videojuegos.
+> Proyecto educativo | 2026  
+> Plataforma de descuentos y ofertas en videojuegos
 
-## Stack
+## Stack (alineado a buenas prácticas)
 
 | Capa | Tecnologías |
-|---|---|
-| Backend activo | Python 3, Flask, Flask-CORS, psycopg2, gunicorn |
-| Backend en migración | FastAPI, SQLAlchemy 2, Alembic (carpeta `be/app/`, solo autenticación y juegos) |
-| Frontend | React 19, TypeScript, Vite |
-| Base de datos | PostgreSQL 17 (Docker Compose en desarrollo) |
-| Despliegue | Railway (backend, frontend y Postgres) |
-
-> El frontend usa el backend **Flask** (`be/app.py`, puerto 5000). El de FastAPI está en migración.
+|------|-------------|
+| **Backend** | Python 3.12+, **FastAPI**, SQLAlchemy 2, Alembic, JWT, bcrypt |
+| **Frontend** | React + TypeScript + Vite (tu `fe/` actual) |
+| **Base de datos** | PostgreSQL 17 (Docker) |
+| **Email (dev)** | Mailpit (`http://localhost:8025`) |
+| **Testing** | pytest + httpx |
 
 ## Prerrequisitos
 
-- Python 3.10+
+- Python 3.12+
 - Node.js 18+
 - Docker + Docker Compose
-- Git (en Windows, usar Git Bash)
+- Git Bash en Windows
 
-## Instalación para desarrollo
+## Instalación
 
 ```bash
-git clone https://github.com/safira2580/Promo-hunt.git
-cd Promo-hunt
+git clone <tu-repo>
+cd PromoHunt
 
-# 1. Base de datos
-docker compose up -d        # PostgreSQL :5432 | BD de pruebas :5433 | Mailpit :8025
+# 1. Infra
+docker compose up -d
+# db :5432 | db-test :5433 | mailpit UI :8025
 
-# 2. Backend (Flask)
+# 2. Backend
 cd be
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-python app.py               # http://localhost:5000
+uvicorn app.main:app --reload
+# → http://localhost:8000/docs
 
 # 3. Frontend (otra terminal)
 cd fe
-npm install
-npm run dev                 # http://localhost:5173
+npm install   # o pnpm install
+npm run dev
+# → http://localhost:5173
 ```
 
 ## Estructura
 
 ```
-Promo-hunt/
-├── docker-compose.yml
+PromoHunt/
+├── docker-compose.yml      # db + db-test + mailpit
+├── BITACORA.md             # Checklist de aprendizaje
 ├── README.md
-├── BITACORA.md / CHANGELOG.md
-├── scripts/                # backup y restauración de la BD
-├── tests/smoke/            # pruebas de humo de la API
-├── .github/workflows/      # CI y backup programado
 ├── docs/
-│   ├── requisitos/  diagramas/  presentaciones/  actas/  glosario/
-│   ├── gestion/            # backlog y retrospectiva
-│   ├── implantacion/       # plan de implantación, backups y migración
-│   ├── calidad/            # plan de calidad e informe de verificación
-│   └── manual/             # manual de usuario
-├── be/                     # Backend (Flask activo + FastAPI en migración)
-└── fe/                     # Frontend React
+│   └── referencia-tecnica/
+├── be/                     # FastAPI (capas)
+│   └── app/
+│       ├── main.py
+│       ├── models/
+│       ├── schemas/
+│       ├── routers/
+│       ├── services/
+│       ├── utils/
+│       └── tests/
+└── fe/                     # React (copia tu frontend actual)
 ```
+
+## Cambios respecto a la versión Flask
+
+1. **Backend Flask → FastAPI** con capas (routers / services / models / schemas)
+2. **Auth por sesión → JWT** (access + refresh)
+3. **Contraseñas en texto plano → bcrypt**
+4. **docker-compose**: + `db-test` y `mailpit`
+5. **Tests** con pytest
+6. **BITACORA.md** y docs de arquitectura/API
+7. Corregido **merge conflict** en el antiguo `database.py`
+8. Prefijo de API: `/api/v1/...` (Swagger en `/docs`)
+
+## Frontend
+
+Copia la carpeta `fe/` de tu repo original.  
+Actualiza las llamadas API de `/api/...` a `/api/v1/...` y el login para usar `Authorization: Bearer <token>` en lugar de cookies de sesión.
 
 ## Documentación
 
-- [Backlog y retrospectiva](docs/gestion/BACKLOG_Y_RETROSPECTIVA.md)
-- [Plan de implantación](docs/implantacion/PLAN_IMPLANTACION.md)
-- [Backups y migración](docs/implantacion/BACKUPS_Y_MIGRACION.md)
-- [Plan de calidad](docs/calidad/PLAN_CALIDAD.md)
-- [Informe de verificación](docs/calidad/INFORME_VERIFICACION.md)
-- [Manual de usuario](docs/manual/MANUAL_USUARIO.md)
+- [BITACORA.md](./BITACORA.md) — checklist obligatorio
+- [Arquitectura](./docs/referencia-tecnica/architecture.md)
+- [Endpoints](./docs/referencia-tecnica/api-endpoints.md)
+- [Backend README](./be/README.md)
