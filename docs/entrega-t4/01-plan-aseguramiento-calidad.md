@@ -10,10 +10,10 @@ Este plan aplica a todas las fases del proyecto: análisis, diseño, desarrollo,
 
 # 3. Roles y Responsabilidades
 
-Líder QA ([COMPLETAR]): coordina actividades de calidad.  
-Tester QA ([COMPLETAR]): ejecuta pruebas y documenta defectos.  
-Desarrollador ([COMPLETAR]): aplica buenas prácticas y corrige errores.  
-Product Owner ([COMPLETAR]): valida resultados y aprueba versiones.
+Líder JUAN MARADEY ([COMPLETAR]): coordina actividades de calidad.  
+Tester OSCAR AVELLANEDA ([COMPLETAR]): ejecuta pruebas y documenta defectos.  
+Desarrollador JUAN AGUILAR ([COMPLETAR]): aplica buenas prácticas y corrige errores.  
+Product Owner ANGEL SANCHEZ([COMPLETAR]): valida resultados y aprueba versiones.
 
 # 4. Criterios de Calidad
 
