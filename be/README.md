@@ -66,3 +66,7 @@ pytest -v
 - SQL suelto en rutas → **services + models/schemas**
 - Sin tests → **pytest**
 - Merge conflict en database.py → **eliminado**
+
+## Documentación de calidad (entrega T4)
+
+Ver [docs/entrega-t4](docs/entrega-t4/README.md).
