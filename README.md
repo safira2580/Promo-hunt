@@ -89,3 +89,7 @@ Actualiza las llamadas API de `/api/...` a `/api/v1/...` y el login para usar `A
 - [Arquitectura](./docs/referencia-tecnica/architecture.md)
 - [Endpoints](./docs/referencia-tecnica/api-endpoints.md)
 - [Backend README](./be/README.md)
+
+## Documentación de calidad (entrega T4)
+
+Ver [docs/entrega-t4](docs/entrega-t4/README.md).
