@@ -4,39 +4,59 @@
 
 | Área | Estándar | Herramienta |
 |---|---|---|
-| Python (backend) | PEP 8, línea máx. 120 | `ruff` (config en `be/ruff.toml`) |
-| TypeScript / React | Reglas ESLint del proyecto Vite y tipos estrictos | `eslint`, `tsc --noEmit` |
-| Git | Ramas por funcionalidad, pull request y revisión antes de unir a `main` | GitHub |
-| Base de datos | Nombres en minúscula (snake_case), relaciones con llave foránea | Revisión del esquema |
-| Seguridad | Consultas parametrizadas (`%s`), sin secretos en el repositorio, contraseñas con hash | Revisión de código |
+| Python (backend) | PEP 8 + reglas de seguridad (S) y formato | `ruff check` y `ruff format` (config en `be/pyproject.toml` / `be/ruff.toml`) |
+| TypeScript / React | Reglas del proyecto y tipos estrictos | `oxlint` (`npm run lint`), `tsc -b` |
+| Git | Ramas por funcionalidad y pull request antes de unir a `main` | GitHub |
+| Base de datos | snake_case, llaves foráneas, migraciones versionadas | Alembic |
+| Seguridad | Contraseñas con bcrypt, JWT, consultas por ORM, sin secretos en el repositorio | Revisión de código, `pip-audit`, `npm audit` |
 
-## 2. Herramientas configuradas
+## 2. Herramientas configuradas (`.github/workflows/ci.yml`)
 
-- **CI en GitHub Actions** (`.github/workflows/ci.yml`): en cada push y pull request ejecuta `ruff`, compilación del backend, `tsc` y `npm run build` del frontend.
-- **Pruebas de humo de la API** (`tests/smoke/smoke_api.py`): verifican rutas públicas, errores controlados, sesión y permisos de administrador.
-- **Pruebas del backend FastAPI** (`be/app/tests`, pytest): autenticación y juegos.
+Se ejecutan en cada push a `main`/`develop` y en cada pull request.
+
+**Backend**
+1. PostgreSQL 17 de pruebas como servicio del workflow.
+2. `ruff check app` y `ruff format --check app`.
+3. `pytest --cov=app --cov-fail-under=85` (cobertura mínima 85 %). Pruebas en `be/app/tests`: `test_auth`, `test_games`, `test_admin`, `test_errors`.
+4. `pip-audit -r requirements.txt` (auditoría de dependencias).
+
+**Frontend**
+1. `npm ci`, `npm run lint`, `npm run build` (incluye `tsc -b`).
+2. `npm audit --omit=dev --audit-level=high`.
+
+**Otras evidencias**
+- Pruebas de humo contra el sistema desplegado: `tests/smoke/smoke_api.py`.
+- Pruebas de carga con Locust: `perf/locustfile.py`.
+- Evidencias guardadas del equipo: `docs/calidad/evidencia/` y `docs/manual-usuario/resultado-e2e.json` **[COMPLETAR descripción de cada una]**.
 
 ## 3. Métricas monitoreadas
 
 | Métrica | Meta | Cómo se mide | Valor final |
 |---|---|---|---|
-| Errores de `ruff` | 0 | Job `backend` del CI | [COMPLETAR] |
-| Errores de `tsc` / build | 0 | Job `frontend` del CI | [COMPLETAR] |
-| Pruebas de humo aprobadas | 100 % | `python tests/smoke/smoke_api.py` | [COMPLETAR] |
-| Casos manuales aprobados | ≥ 90 % | Informe de verificación | [COMPLETAR] |
+| Errores de `ruff` | 0 | CI backend | 0 (tras corregir W292 en `auth.py`) |
+| Cobertura de pruebas | ≥ 85 % | `pytest --cov` | [COMPLETAR] |
+| Vulnerabilidades altas (backend) | 0 | `pip-audit` | 0 («No known vulnerabilities found») |
+| Vulnerabilidades altas (frontend) | 0 | `npm audit` | 0 tras actualizar `react-router` (commit `9c47175`) **[VERIFICAR]** |
+| Errores de lint (frontend) | 0 | `oxlint` | 0 errores, 10 advertencias |
+| Pruebas de humo aprobadas | 100 % | `smoke_api.py` | [COMPLETAR] |
 | Defectos críticos abiertos | 0 | Informe de verificación | [COMPLETAR] |
 
-## 4. Cómo ejecutar
+## 4. Cómo ejecutar en local
 
 ```bash
 # Backend
-cd be && pip install ruff && ruff check app.py database.py wsgi.py
+cd be && pip install -r requirements-dev.txt
+ruff check app && ruff format --check app
+docker compose up -d db-test
+pytest --cov=app --cov-report=term-missing --cov-fail-under=85
+pip-audit -r requirements.txt
 
 # Frontend
-cd fe && npm install && npx tsc --noEmit && npm run build
+cd fe && npm ci && npm run lint && npm run build
+npm audit --omit=dev --audit-level=high
 
 # Pruebas de humo (con el backend corriendo)
-BASE_URL=http://localhost:5000 python tests/smoke/smoke_api.py
+BASE_URL=http://localhost:8000 python tests/smoke/smoke_api.py
 ```
 
-Guarden capturas de estas ejecuciones y del tablero verde de GitHub Actions como evidencia.
+Guarden capturas del tablero verde de GitHub Actions y de estas ejecuciones en `docs/calidad/evidencia/`.

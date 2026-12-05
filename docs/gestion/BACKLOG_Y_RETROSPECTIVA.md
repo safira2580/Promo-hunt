@@ -1,24 +1,31 @@
 # Backlog final y retrospectiva
 
+Estado según el código de `main` (routers de `be/app`, páginas de `fe/src/pages`, CI y commits). Confirme cada fila con su tablero y cambie lo que no coincida.
+
 ## 1. Backlog final
 
-| Funcionalidad | Estado | Justificación |
+| Funcionalidad | Estado | Evidencia |
 |---|---|---|
-| Catálogo de juegos con mejor oferta, categoría y plataforma | Completado | `GET /api/juegos` |
-| Búsqueda por texto y filtro por categoría | Completado | `?buscar=` y `?categoria=` |
-| Detalle de juego con ofertas por plataforma | Completado | `GET /api/juegos/<id>` |
-| Registro, inicio y cierre de sesión | Completado | Sesión por cookie |
-| Edición de perfil | Completado | `PUT /api/usuario/editar` |
-| Panel de administración (juegos, descuentos, desarrolladores, géneros, categorías, reseñas) | Completado | Rutas `/api/admin/...` |
-| Recuperación de contraseña | No alcanzado | Existe el enlace, no la ruta. **[COMPLETAR motivo]** |
-| Botón «Ver oferta» con redirección a la tienda | Parcial | Solo registra la selección. **[COMPLETAR]** |
-| Alertas, wishlist, ventas, noticias e historial de precios | No alcanzado | Las tablas existen; no hay rutas ni pantallas. **[COMPLETAR]** |
-| Contraseñas con hash seguro en el backend activo | **[Completado / No alcanzado]** | Ver `be/security_passwords.py` e `INTEGRACION.md` |
-| Migración completa a FastAPI | Parcial | Solo autenticación y juegos |
+| Catálogo de juegos con mejor oferta, categoría y plataforma | Completado | `GET /api/v1/juegos`, `/categorias` |
+| Detalle de juego con descuentos por plataforma | Completado | `GET /api/v1/juegos/{id}` · `JuegoDetalle.tsx` |
+| Registro e inicio de sesión (bcrypt + JWT) | Completado | `auth.py` · `Login.tsx`, `Registro.tsx` |
+| Recuperación de contraseña por correo | Completado | `/auth/recuperar-password`, `/restablecer-password` · `RecuperarContrasena.tsx`, `RestablecerContrasena.tsx` |
+| Perfil de usuario | Completado | `/usuario/perfil`, `/usuario/editar` · `Perfil.tsx` |
+| Favoritos | Completado | `/favoritos` · `Favoritos.tsx` |
+| Reseñas | Completado | `/resenas`, `/juegos/{id}/resenas` · `Resenas.tsx` |
+| Reembolsos | Completado | `/reembolsos` · `Reembolsos.tsx` |
+| Tarjetas de regalo | Completado | `TarjetasRegalo.tsx` (genera un correo de solicitud) **[VERIFICAR alcance]** |
+| Panel de administración (catálogo, juegos, descuentos, desarrolladores, géneros, categorías, reseñas) | Completado | `admin.py` · `pages/Admin/Secciones` |
+| Roles y permisos (usuario / admin) | Completado | `dependencies.py`, `test_admin.py` |
+| Migración de Flask a FastAPI | Completado | Commit «API FastAPI completa (admin/perfil/roles)» |
+| Integridad referencial y migraciones de BD | Completado | Alembic (`be/alembic`, `be/migrations`) **[VERIFICAR]** |
+| Despliegue con Docker | Completado | `be/Dockerfile`, `fe/Dockerfile`, `docker-compose.prod.yml` |
+| Integración continua y pruebas automáticas | Completado | `.github/workflows/ci.yml`, `be/app/tests`, `perf/locustfile.py` |
+| Alertas de precio, historial de precios, ventas y noticias | No alcanzado | Las tablas existen; no hay rutas ni pantallas. **[COMPLETAR motivo]** |
+| Botón de compra / «Ver oferta» a la tienda | **[COMPLETAR]** | Hubo ramas `feat/boton-comprar` y `feat/comprar-ficha` con reversiones; indique el estado real |
 
 **Porcentaje completado** = (completadas + 0,5 × parciales) ÷ total × 100 = **[COMPLETAR]** %
-
-Evidencia: tablero del proyecto **[COMPLETAR enlace a GitHub Projects / Trello]**.
+Evidencia del tablero: **[COMPLETAR enlace GitHub Projects/Trello]**
 
 ## 2. Retrospectiva de los 4 trimestres
 
@@ -28,6 +35,8 @@ Evidencia: tablero del proyecto **[COMPLETAR enlace a GitHub Projects / Trello]*
 | 2 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
 | 3 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
 | 4 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
+
+Temas con evidencia en el repositorio: la migración de Flask a FastAPI y la resolución de conflictos de merge; el paso de contraseñas en texto plano a bcrypt y de cookies a JWT; el CI con pruebas, cobertura mínima del 85 % y auditoría de dependencias; el trabajo en ramas por funcionalidad.
 
 ## 3. Reflexión final por integrante
 

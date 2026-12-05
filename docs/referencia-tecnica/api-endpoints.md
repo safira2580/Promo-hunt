@@ -1,24 +1,68 @@
-# API Endpoints — PromoHunt
+# API Endpoints — PromoHunt (FastAPI)
 
-Base: `http://localhost:8000`
+Base local: `http://localhost:8000` · Swagger: `/docs` · Prefijo: `/api/v1`
+Autenticación: `Authorization: Bearer <token>` (JWT que devuelve el login).
 
-## Auth
+## Auth (`/api/v1/auth`)
 
-| Método | Ruta | Body | Respuesta |
-|--------|------|------|-----------|
-| POST | `/api/v1/auth/register` | `{nombre, correo, contrasena}` | User 201 |
-| POST | `/api/v1/auth/login` | `{correo, contrasena}` | tokens + usuario |
-| GET | `/api/v1/auth/me` | Header Bearer | usuario |
+| Método | Ruta | Auth | Descripción |
+|---|---|---|---|
+| POST | `/register` | No | Registro `{nombre, correo, contrasena}` → 201 |
+| POST | `/login` | No | `{correo, contrasena}` → tokens + usuario |
+| GET | `/me` | Bearer | Usuario actual |
+| POST | `/recuperar-password` | No | Envía el correo de recuperación |
+| GET | `/validar-token-reset` | No | Valida el token del enlace (`?token=`) |
+| POST | `/restablecer-password` | No | Establece la nueva contraseña con el token |
 
-## Juegos
+## Catálogo (`/api/v1`)
 
-| Método | Ruta | Query | Descripción |
-|--------|------|-------|-------------|
-| GET | `/api/v1/juegos` | `categoria` opcional | Lista ofertas activas |
-| GET | `/api/v1/juegos/{id}` | — | Detalle + descuentos |
-| GET | `/api/v1/categorias` | — | Categorías |
+| Método | Ruta | Auth | Descripción |
+|---|---|---|---|
+| GET | `/juegos` | No | Ofertas activas (`?categoria=`) |
+| GET | `/juegos/{id_juego}` | No | Detalle del juego y sus descuentos |
+| GET | `/categorias` | No | Categorías |
+| GET | `/juegos-lista` | No | Lista simple de juegos (para formularios) |
 
-## Compatibilidad frontend
+## Reseñas, favoritos y reembolsos (`/api/v1`)
 
-El FE anterior usaba `/api/juegos`. Ahora el prefijo es `/api/v1/...`.  
-Actualiza las URLs del cliente o añade un router de compatibilidad si lo necesitas.
+| Método | Ruta | Auth | Descripción |
+|---|---|---|---|
+| GET | `/resenas` | **[VERIFICAR]** | Listado de reseñas |
+| POST | `/resenas` | Bearer **[VERIFICAR]** | Crear reseña (201) |
+| GET | `/resenas/mejores` | **[VERIFICAR]** | Reseñas mejor calificadas |
+| GET | `/juegos/{id_juego}/resenas` | No | Reseñas de un juego |
+| GET | `/favoritos` | Bearer **[VERIFICAR]** | Favoritos del usuario |
+| POST | `/favoritos/{id_juego}` | Bearer **[VERIFICAR]** | Agregar favorito (201) |
+| DELETE | `/favoritos/{id_juego}` | Bearer **[VERIFICAR]** | Quitar favorito |
+| GET | `/reembolsos` | Bearer **[VERIFICAR]** | Reembolsos del usuario |
+| POST | `/reembolsos` | Bearer **[VERIFICAR]** | Solicitar reembolso (201) |
+
+## Usuario (`/api/v1/usuario`)
+
+| Método | Ruta | Auth | Descripción |
+|---|---|---|---|
+| GET | `/perfil` | Bearer | Datos del perfil |
+| PUT | `/editar` | Bearer | Editar perfil |
+
+## Administración (rol `admin`)
+
+`be/app/routers/admin.py` genera el CRUD de cada recurso con el mismo patrón:
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `<base>/<recurso>` | Listar |
+| POST | `<base>/<recurso>` | Crear (201) |
+| PUT | `<base>/<recurso>/{item_id}` | Editar |
+| DELETE | `<base>/<recurso>/{item_id}` | Eliminar |
+
+**[COMPLETAR]** `<base>` y la lista exacta de recursos: están en `be/app/routers/admin.py` (prefijo del `APIRouter` y definición de recursos) o en Swagger (`/docs`). El frontend tiene secciones de catálogo, categorías, desarrolladores, descuentos, géneros, juegos y reseñas.
+
+## Códigos de respuesta
+
+| Código | Significado |
+|---|---|
+| 200/201 | Éxito / creado |
+| 400/422 | Datos inválidos |
+| 401 | Sin token o token inválido |
+| 403 | Sin permisos (no es admin) |
+| 404 | No encontrado |

@@ -4,41 +4,43 @@
 
 | Elemento | Dónde vive | Cómo se respalda |
 |---|---|---|
-| Base de datos PostgreSQL | Railway / Docker | `pg_dump` (script `scripts/backup_db.sh`) |
-| Código | GitHub | Repositorio `safira2580/Promo-hunt` |
-| Variables de entorno | Railway / `.env` | Copia cifrada fuera del repositorio. Nunca en Git |
+| Base de datos PostgreSQL 17 | Plataforma / Docker | `pg_dump` (`scripts/backup_db.sh`) |
+| Código | GitHub (`safira2580/Promo-hunt`) | Repositorio |
+| Variables de entorno y secretos | Plataforma / `.env` | Copia cifrada fuera del repositorio. Nunca en Git |
+| Imágenes de juegos del frontend | `fe/src` (en el repositorio) | Repositorio |
 
 ## 2. Política
 
 | Aspecto | Definición |
 |---|---|
-| Frecuencia | Diaria (workflow `backup-db.yml`) y antes de cualquier cambio de esquema |
-| Retención | 7 días en GitHub Actions (artefactos); copias manuales mensuales en [COMPLETAR: Drive/otro] |
+| Frecuencia | Diaria (workflow `backup-db.yml`) y antes de cada migración o despliegue |
+| Retención | 7 días en GitHub Actions; copias mensuales en [COMPLETAR: Drive/otro] |
 | Responsable | [COMPLETAR] |
-| Prueba de restauración | Mensual y antes de la entrega |
+| Prueba de restauración | Antes de la entrega y luego mensual |
 
 ## 3. Procedimientos
 
 ```bash
-# Respaldar (usa DATABASE_URL)
+# Respaldar
 export DATABASE_URL="postgresql://usuario:clave@host:5432/base"
-./scripts/backup_db.sh                # crea backups/promohunt_AAAA-MM-DD_HHMM.dump
+./scripts/backup_db.sh                 # crea backups/promohunt_AAAA-MM-DD_HHMM.dump
 
 # Restaurar en una base destino
 export DATABASE_URL_DESTINO="postgresql://usuario:clave@host:5432/base_destino"
 ./scripts/restore_db.sh backups/promohunt_AAAA-MM-DD_HHMM.dump
 ```
 
-Para el backup programado, crear el secreto `DATABASE_URL` en GitHub: Settings → Secrets and variables → Actions.
+Para el backup programado, crear el secreto `DATABASE_URL` en GitHub (Settings → Secrets and variables → Actions). Recuerde que `DATABASE_URL` debe tener el formato `postgresql://` (no el de SQLAlchemy `postgresql+psycopg2://`) para `pg_dump`.
 
 ## 4. Registro de prueba de restauración
 
-| Fecha | Archivo restaurado | Base destino | Duración | Resultado |
+| Fecha | Archivo | Base destino | Duración | Resultado |
 |---|---|---|---|---|
 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
 
-## 5. Migración de datos
+## 5. Migración de datos y esquema
 
-- **Esquema inicial en una base nueva:** `be/cargar_esquema.py` con `DATABASE_URL` hacia la base destino, o ejecutar `be/descuentos_juegos_postgres.sql`.
-- **Cambios de esquema (backend FastAPI):** migraciones con Alembic (`be/alembic/`).
-- **Cambio de plataforma de despliegue:** `backup_db.sh` en el origen, `restore_db.sh` en el destino, actualizar `DATABASE_URL` y volver a desplegar.
+- **Cambios de esquema:** migraciones versionadas con Alembic (`be/alembic`, `be/migrations`). Aplicar con `alembic upgrade head` o `python aplicar_migraciones.py` **[VERIFICAR cuál usa el equipo]**.
+- **Base nueva:** aplicar migraciones y, si hace falta, `be/cargar_esquema.py` / `be/descuentos_juegos_postgres.sql`.
+- **Datos de demostración:** `be/sembrar_resenas_demo.py`, `llenar_resenas_steam.py`, `llenar_urls_juegos.py`.
+- **Cambio de plataforma:** `backup_db.sh` en el origen, `restore_db.sh` en el destino, actualizar `DATABASE_URL` y volver a desplegar.
