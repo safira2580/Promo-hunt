@@ -31,8 +31,6 @@
 
 **Resultado obtenido:** Cobertura 79.83%: 'FAIL Required test coverage of 85% not reached'
 
-**Evidencia:** Marca verde del CI en el commit 9fd92cb: ![CI en verde](evidencia/ci-verde-commit-9fd92cb.png)
-
 **Observaciones:** Corregido con be/app/tests/test_auth_recuperacion.py (16 pruebas). Resultado local: 75 pruebas, 86.92% de cobertura.
 
 ## DEF-02
