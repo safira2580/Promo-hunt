@@ -1977,5 +1977,14 @@ p, span, li {
   margin-bottom: 3rem !important;
 }
 
-/* Derechos de autor al final de la página de inicio (tras las noticias) */
-.app-copyright { text-align: center; font-size: 1.3rem; color: var(--gray); padding: 3rem 1rem 1rem; margin: 0; }
+/* Pie de página con datos y derechos del proyecto */
+.pie-legal { margin-top: 4rem; }
+.pie-legal-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 2rem;
+  background: var(--gradient); color: #fff; padding: 2rem 3rem; font-size: 1.4rem; }
+.pie-legal-logo { display: flex; align-items: center; gap: 1rem; font-size: 2rem; }
+.pie-legal-logo img { width: 3.6rem; height: 3.6rem; object-fit: contain; }
+.pie-legal-bloque { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; text-align: center; }
+.pie-legal-bloque small { opacity: 0.9; font-size: 1.2rem; }
+.pie-legal-redes { display: flex; gap: 1.4rem; font-size: 1.6rem; }
+.pie-legal-derechos { background: var(--white); color: var(--gray); text-align: center; padding: 1.6rem 1rem; font-size: 1.2rem; }
+.pie-legal-derechos p { margin: 0.2rem 0; }

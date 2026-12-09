@@ -19,6 +19,7 @@ import Favoritos from "./pages/Favoritos";
 import Resenas from "./pages/Resenas";
 import Reembolsos from "./pages/Reembolsos";
 import TarjetasRegalo from "./pages/TarjetasRegalo";
+import PieLegal from "./components/PieLegal";
 import RecuperarContrasena from "./pages/RecuperarContrasena";
 import RestablecerContrasena from "./pages/RestablecerContrasena";
 
@@ -40,7 +41,7 @@ function Inicio() {
         <Products categoriaActiva={categoriaActiva} />
       </div>
       <Blogs />
-      <p className="app-copyright">Desarrollado por El Equipo Peligro © 2026</p>
+      <PieLegal />
       <BottomNav />
     </div>
   );
