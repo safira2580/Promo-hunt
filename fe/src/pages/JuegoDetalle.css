@@ -692,3 +692,16 @@
 .tienda-card .tienda-calif { margin: 14px 0; }
 .tienda-card .tienda-calif-nota { font-size: 2.2rem; font-weight: 700; }
 .tienda-card .tienda-calif svg { font-size: 1.4rem; }
+
+/* ===== Detalle del juego con los colores de la app ===== */
+.pagina-juego { background: var(--background-color); color: var(--text-color); }
+.juego-informacion h1, .seccion-titulo h2, .juego-extra-card h3,
+.tienda-cuerpo strong, .tienda-cuerpo b { color: var(--text-color); }
+.juego-informacion p, .juego-fecha, .seccion-titulo span, .tienda-vacio,
+.juego-extra-card span, .tienda-card .like-porcentaje { color: var(--gray); }
+.juego-etiqueta, .boton-oferta, .tienda-promohunt .tienda-cabecera { background: var(--gradient); }
+.boton-oferta:hover { background: var(--primary-color); box-shadow: 0 6px 15px rgba(59,130,246,0.3); }
+.tienda-card, .juego-extra-card { background: var(--white); border: 1px solid rgba(148,163,184,0.2); }
+.juego-imagen { background: var(--white); }
+.juego-extra-card strong, .tienda-calif-nota { color: var(--secondary-color); }
+.tienda-calif, .tienda-likes { border-top-color: rgba(148,163,184,0.25); }

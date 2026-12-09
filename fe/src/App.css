@@ -1976,3 +1976,9 @@ p, span, li {
 .top-categories {
   margin-bottom: 3rem !important;
 }
+
+/* Derechos de autor debajo de la barra inferior */
+.bottom-nav { flex-wrap: wrap; align-content: center; height: auto; row-gap: 0; }
+.bottom-nav-copy { flex-basis: 100%; margin: 0; text-align: center; font-size: 1.1rem; color: var(--gray); }
+.app { padding-bottom: 11rem; }
+@media (max-width: 768px) { .bottom-nav { height: auto; } }

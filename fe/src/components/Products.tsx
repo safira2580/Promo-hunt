@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import {
   FaEye,
@@ -34,6 +35,7 @@ function Products({ categoriaActiva = null }: ProductsProps) {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const navigate = useNavigate();
   const [filtro, setFiltro] = useState("destacados");
   const [modal, setModal] = useState<{ juego: Juego; completo: boolean } | null>(null);
   const { ids: favoritos, alternar } = useFavoritos();
@@ -140,7 +142,17 @@ function Products({ categoriaActiva = null }: ProductsProps) {
             const imagen = imagenJuego(juego.nombre, juego.imagen);
 
             return (
-              <div className="card-product" key={juego.id_juego}>
+              <div
+                className="card-product"
+                key={juego.id_juego}
+                role="link"
+                tabIndex={0}
+                style={{ cursor: "pointer" }}
+                onClick={() => navigate(`/juego/${juego.id_juego}`)}
+                onKeyDown={(e) =>
+                  e.key === "Enter" && e.target === e.currentTarget && navigate(`/juego/${juego.id_juego}`)
+                }
+              >
                 {/* IMAGEN */}
                 <div className="container-img">
                   {imagen && (
@@ -159,7 +171,7 @@ function Products({ categoriaActiva = null }: ProductsProps) {
                   )}
 
                   {/* ICONOS */}
-                  <div className="button-group">
+                  <div className="button-group" onClick={(e) => e.stopPropagation()}>
                     <span
                       role="button"
                       tabIndex={0}
