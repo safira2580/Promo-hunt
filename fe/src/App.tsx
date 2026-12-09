@@ -40,7 +40,7 @@ function Inicio() {
         <Products categoriaActiva={categoriaActiva} />
       </div>
       <Blogs />
-      {/* Footer eliminado para que se sienta más como app */}
+      <p className="app-copyright">Desarrollado por El Equipo Peligro © 2026</p>
       <BottomNav />
     </div>
   );

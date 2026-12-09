@@ -119,7 +119,6 @@ function BottomNav() {
           </button>
         );
       })}
-      <p className="bottom-nav-copy">Desarrollado por El Equipo Peligro © 2026</p>
     </nav>
   );
 }
