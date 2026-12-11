@@ -93,3 +93,7 @@ Actualiza las llamadas API de `/api/...` a `/api/v1/...` y el login para usar `A
 ## Documentación de calidad (entrega T4)
 
 Ver [docs/entrega-t4](docs/entrega-t4/README.md).
+
+## Manual de copias de seguridad (backups)
+
+Ver [Manual de backups (PDF)](docs/implantacion/Manual-de-backups-PromoHunt.pdf): para qué sirven y cómo se hacen las copias manuales y automáticas, antes (pre) y después (post) de cada migración.
