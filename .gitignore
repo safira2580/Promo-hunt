@@ -19,6 +19,8 @@ Thumbs.db
 !.env.prod.example
 backups/
 *.dump
+# Copias de prueba (base local con datos semilla) que sirven de evidencia
+!docs/implantacion/evidencia-backups/*.dump
 *.sql.gz
 .coverage
 htmlcov/

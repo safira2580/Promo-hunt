@@ -30,6 +30,25 @@ export DATABASE_URL_DESTINO="postgresql://usuario:clave@host:5432/base_destino"
 ./scripts/restore_db.sh backups/promohunt_AAAA-MM-DD_HHMM.dump
 ```
 
+### Copias antes y después de una migración
+
+Cada migración lleva cuatro copias: una automática y una manual antes de migrar, y lo mismo después.
+
+```bash
+export DATABASE_URL="postgresql://usuario:clave@host:5432/base"
+
+# Manual, antes de migrar
+BACKUP_ETIQUETA=pre-migracion-manual ./scripts/backup_db.sh
+
+# Automáticas: copia pre-migracion-auto, aplica las migraciones y copia post-migracion-auto
+./scripts/migrar_con_backup.sh
+
+# Manual, después de migrar
+BACKUP_ETIQUETA=post-migracion-manual ./scripts/backup_db.sh
+```
+
+`BACKUP_ETIQUETA` solo cambia el nombre del archivo (`promohunt_<etiqueta>_AAAA-MM-DD_HHMMSS.dump`). Si la migración falla, `migrar_con_backup.sh` se detiene y la copia `pre-migracion-auto` sirve para volver atrás con `restore_db.sh`.
+
 Si se define `BACKUP_PASSPHRASE`, `backup_db.sh` cifra la copia con AES-256 y deja solo `…dump.gpg`; `restore_db.sh` la descifra con la misma clave. Guarde esa clave fuera del repositorio: sin ella la copia no se puede restaurar.
 
 Para el backup programado, crear dos secretos en GitHub (Settings → Secrets and variables → Actions):
@@ -45,6 +64,19 @@ El workflow corre todos los días a las 07:00 UTC y también se puede lanzar a m
 |---|---|---|---|---|
 | 10/12/2026 | `promohunt_2026-12-10_2342.dump` (60 KB) | `promohunt_restaurada`, PostgreSQL 16 en local, desde la base con el esquema, las migraciones 001 a 005 y los datos semilla | Copia 0,1 s · restauración 0,1 s | ✅ Las 17 tablas y las 59 restricciones coinciden con el origen (122 filas en total) |
 | 10/12/2026 | `promohunt_2026-12-10_2346.dump.gpg` (16 KB, cifrada) | `promohunt_restaurada`, la misma base local | Copia 1,4 s · restauración 0,2 s | ✅ Se descifró y restauró; 122 filas, igual que el origen |
+
+### Copias pre y post de la migración 005 (11/12/2026)
+
+Base de prueba local `promohunt_migracion` (PostgreSQL 16, esquema y datos semilla) puesta en el estado de la migración 004; se aplicó `005_resenas_like_steam.sql`. Los archivos y el registro completo están en [`evidencia-backups/`](evidencia-backups/registro-backups-migracion-005.txt).
+
+| # | Momento | Tipo | Archivo | Verificación al restaurar |
+|---|---|---|---|---|
+| 1 | Antes de migrar | Manual | `promohunt_pre-migracion-manual_2026-12-11_124630.dump` | ✅ 17 tablas, 121 filas, sin las columnas de la 005 |
+| 2 | Antes de migrar | Automática | `promohunt_pre-migracion-auto_2026-12-11_124632.dump` | ✅ 17 tablas, 121 filas, sin las columnas de la 005 |
+| 3 | Después de migrar | Automática | `promohunt_post-migracion-auto_2026-12-11_124633.dump` | ✅ 17 tablas, 121 filas, con `votos_positivos` y `votos_negativos` |
+| 4 | Después de migrar | Manual | `promohunt_post-migracion-manual_2026-12-11_124636.dump` | ✅ 17 tablas, 121 filas, con `votos_positivos` y `votos_negativos` |
+
+Cada copia pesa unos 57 KB y se restauró en menos de 0,1 s en una base nueva.
 
 Pendiente: repetir la prueba con una copia real de producción cuando el workflow genere la primera (`pg_dump` 17 contra la base de Railway).
 
