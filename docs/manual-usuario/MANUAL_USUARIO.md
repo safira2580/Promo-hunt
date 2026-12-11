@@ -1,6 +1,8 @@
 # PromoHunt – Manual de usuario
 
-> Las capturas reales están en la carpeta `img/` de este directorio y se insertan en el **Anexo** con `scripts/anexar_capturas.sh`. Verifique cada texto contra el sistema desplegado antes de entregar.
+**Proyecto:** Promo-hunt · SENA CGMLTI, ficha 228118  
+**Integrantes:** Juan Felipe Maradey Navarro · Óscar Fabián Avellaneda Sandoval · Juan Sebastián Aguilar García · Ángel Sebastián Sánchez Calderón  
+**Versión y fecha:** 1.0 · 11/12/2026
 
 ## 1. Alcance
 PromoHunt reúne ofertas y descuentos de videojuegos de varias tiendas para comparar precios. Este manual explica cómo usarlo (visitantes y usuarios registrados) y cómo gestionar el contenido (administradores).
@@ -13,7 +15,7 @@ Manejo básico de un navegador y del correo electrónico. Para administradores, 
 | Elemento | Requisito |
 |---|---|
 | Dispositivo | Computador, tablet o celular |
-| Navegador | Versión reciente de Chrome, Edge, Firefox o Safari **[verificar con sus pruebas]** |
+| Navegador | Versión reciente de Chrome, Edge, Firefox o Safari |
 | Conexión | Internet estable |
 | Correo | Necesario para recuperar la contraseña |
 
@@ -39,9 +41,9 @@ Manejo básico de un navegador y del correo electrónico. Para administradores, 
 | Recuperar / Restablecer contraseña | Recuperar el acceso | Visitante |
 | Perfil | Ver y editar sus datos | Usuario registrado |
 | Favoritos | Juegos guardados | Usuario registrado |
-| Reseñas | Opiniones sobre los juegos | Todos ven; registrados escriben **[VERIFICAR]** |
+| Reseñas | Opiniones sobre los juegos | Todos las ven; solo un usuario registrado puede escribir |
 | Reembolsos | Solicitar y consultar reembolsos | Usuario registrado |
-| Tarjetas de regalo | Solicitar una tarjeta (se genera un correo) | **[VERIFICAR]** |
+| Tarjetas de regalo | Solicitar una tarjeta: se abre su programa de correo con el pedido a promohunt@gmail.com | Usuario registrado (sin sesión lo lleva a iniciar sesión) |
 | Administración | Gestión de contenido | Administrador |
 
 ## 7. Descripción de las funciones
@@ -65,18 +67,24 @@ Manejo básico de un navegador y del correo electrónico. Para administradores, 
 Contacto: promohunt@gmail.com o +57 319 689 6747 (también están en el pie de página del sitio). Indique su nombre, correo, qué intentaba hacer y adjunte una captura del mensaje.
 
 ## 9. Mensajes de error
-Verifique cada texto contra el sistema real.
+Los textos entre comillas son los que muestra el sistema.
 
 | Situación | Causa probable | Qué hacer |
 |---|---|---|
-| Credenciales incorrectas (401) | Correo o contraseña mal escritos | Revisarlos o usar «¿Olvidaste tu contraseña?» |
-| Correo ya registrado (400/409) | Ya existe una cuenta con ese correo | Iniciar sesión o recuperar la contraseña |
+| «Correo o contraseña incorrectos» (401) | Correo o contraseña mal escritos | Revisarlos o usar «¿Olvidaste tu contraseña?» |
+| «El correo ya está registrado» (400/409) | Ya existe una cuenta con ese correo | Iniciar sesión o recuperar la contraseña |
 | Sin sesión / sesión vencida (401) | No inició sesión o el acceso expiró | Iniciar sesión de nuevo |
-| Sin permisos (403) | Su cuenta no es de administrador | Solicitar el rol a un administrador |
+| «No tienes permisos de administrador» (403) | Su cuenta no es de administrador | Solicitar el rol a un administrador |
 | Datos inválidos (400/422) | Campos vacíos o con formato incorrecto | Revisar el formulario |
-| No encontrado (404) | El juego o registro no existe | Volver al inicio |
+| «Juego no encontrado» (404) | El juego o registro no existe | Volver al inicio |
 | «Falta el token de recuperación en el enlace» | El enlace del correo está incompleto o vencido | Pedir un enlace nuevo |
-| [COMPLETAR otros mensajes reales del sistema] | | |
+| «Ese correo no existe» | Pidió recuperar la contraseña con un correo que no tiene cuenta | Revisar el correo o registrarse |
+| «El enlace ha expirado» / «Enlace inválido» | El enlace para restablecer la contraseña venció o ya se usó | Pedir un enlace nuevo en «¿Olvidaste tu contraseña?» |
+| «La nueva contraseña debe tener al menos 6 caracteres» | Contraseña nueva muy corta | Escribir una de 6 caracteres o más |
+| «Las contraseñas nuevas no coinciden» | Las dos casillas de la contraseña nueva son distintas | Escribir la misma contraseña en ambas |
+| «La calificación debe ser de 1 a 5» | La reseña no tiene estrellas válidas | Elegir de 1 a 5 estrellas |
+| «Cuenta desactivada» | Un administrador desactivó la cuenta | Escribir a la mesa de ayuda |
+| «Base de datos no disponible» | Falla temporal del servidor | Intentar de nuevo en unos minutos; si sigue, avisar a la mesa de ayuda |
 
 <!-- ANEXO_CAPTURAS -->
 

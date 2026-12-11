@@ -89,6 +89,7 @@ Actualiza las llamadas API de `/api/...` a `/api/v1/...` y el login para usar `A
 - [Arquitectura](./docs/referencia-tecnica/architecture.md)
 - [Endpoints](./docs/referencia-tecnica/api-endpoints.md)
 - [Backend README](./be/README.md)
+- [Manual de usuario (PDF)](docs/manual-usuario/Manual-de-usuario-PromoHunt.pdf)
 
 ## Documentación de calidad (entrega T4)
 
