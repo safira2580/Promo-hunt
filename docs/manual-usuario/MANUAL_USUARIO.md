@@ -192,3 +192,7 @@ Reemplace cada descripción por una frase que explique la pantalla.
 
 [COMPLETAR descripción]
 
+
+---
+
+Tablas de este documento en Excel: [MANUAL_USUARIO-tablas.xlsx](MANUAL_USUARIO-tablas.xlsx)

@@ -17,3 +17,7 @@ El manual técnico original describe el backend Flask. El sistema actual es Fast
 | 7. Convenciones | Mensajes en la clave `mensaje` | **[VERIFICAR]** formato de errores de FastAPI (`detail`) en `app/errors.py` |
 | 7. Deuda técnica | Contraseñas en texto plano; sin recuperación; cookies entre dominios; migración incompleta | **Resueltas:** bcrypt, recuperación de contraseña por correo, JWT sin cookies, un solo backend. **Vigentes:** 10 advertencias del lint del frontend (`set-state-in-effect`, `immutability`); **[COMPLETAR]** compra/«Ver oferta» si sigue pendiente; tablas sin rutas |
 | 8. ANS | Sin cambios | Sin cambios |
+
+---
+
+Tablas de este documento en Excel: [ACTUALIZACION_MANUAL_TECNICO-tablas.xlsx](ACTUALIZACION_MANUAL_TECNICO-tablas.xlsx)

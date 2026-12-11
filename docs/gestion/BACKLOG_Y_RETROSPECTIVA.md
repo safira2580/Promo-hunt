@@ -40,7 +40,11 @@ Temas con evidencia en el repositorio: la migración de Flask a FastAPI y la res
 
 ## 3. Reflexión final por integrante
 
-- Felipe Maradey: [COMPLETAR]
-- Óscar Avellaneda: [COMPLETAR]
-- Ángel Sánchez: [COMPLETAR]
-- Sebastián Aguilar: [COMPLETAR]
+- Juan Felipe Maradey Navarro: [COMPLETAR]
+- Óscar Fabián Avellaneda Sandoval: [COMPLETAR]
+- Ángel Sebastián Sánchez Calderón: [COMPLETAR]
+- Juan Sebastián Aguilar García: [COMPLETAR]
+
+---
+
+Tablas de este documento en Excel: [BACKLOG_Y_RETROSPECTIVA-tablas.xlsx](BACKLOG_Y_RETROSPECTIVA-tablas.xlsx)

@@ -89,4 +89,8 @@
 
 
 ---
-Volver al [índice de la entrega](README.md) · Versión Word/Excel en [originales/](originales/)
+Volver al [índice de la entrega](README.md) · Versión PDF/Excel en [originales/](originales/)
+
+---
+
+Tablas de este documento en Excel: [05-reporte-de-defectos-tablas.xlsx](05-reporte-de-defectos-tablas.xlsx)

@@ -14,7 +14,7 @@ Punto de entrada único: todos los documentos se leen directamente aquí, en Git
 | 6 | [Acta de liberación](06-acta-de-liberacion.md) | Validaciones, componentes, anexos y firmas |
 | 7 | [Lista de chequeo T4](07-lista-de-chequeo-t4.md) | Estado de los 12 ítems con enlaces a la evidencia |
 
-Versiones para descargar (Word y Excel): carpeta [originales](originales/). Evidencia: [CI en verde en el commit 9fd92cb](evidencia/ci-verde-commit-9fd92cb.png).
+Versiones para descargar (PDF y Excel): carpeta [originales](originales/). Evidencia: [CI en verde en el commit 9fd92cb](evidencia/ci-verde-commit-9fd92cb.png).
 
 ## Documentación del proyecto
 
