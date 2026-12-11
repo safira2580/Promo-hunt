@@ -15,8 +15,8 @@ Paso a paso para el equipo: [Manual de backups (PDF)](Manual-de-backups-PromoHun
 
 | Aspecto | Definición |
 |---|---|
-| Frecuencia | Diaria (workflow `backup-db.yml`) y antes de cada migración o despliegue |
-| Retención | 7 días en GitHub Actions (archivo cifrado `.dump.gpg`); copias mensuales en [COMPLETAR: Drive/otro] |
+| Frecuencia | Revisión diaria (`backup-db.yml`): copia PRE cada 30 días y copia POST solo si la base cambió desde la última copia. En cada migración unida a `main` (`migrar-db.yml`): copia PRE y POST |
+| Retención | 90 días en GitHub Actions (archivos cifrados `.dump.gpg`). La copia POST más reciente es la última versión buena de la base |
 | Responsable | Ángel Sebastián Sánchez Calderón |
 | Prueba de restauración | Antes de la entrega y luego mensual |
 
@@ -58,7 +58,7 @@ Para el backup programado, crear dos secretos en GitHub (Settings → Secrets an
 - `DATABASE_URL`: la conexión a la base de Railway, con el formato `postgresql://` (no el de SQLAlchemy `postgresql+psycopg2://`) para `pg_dump`.
 - `BACKUP_PASSPHRASE`: la clave para cifrar la copia. Es obligatoria porque el repositorio es público y cualquier persona con cuenta de GitHub puede descargar los artefactos de Actions; sin ella el workflow se detiene sin subir nada.
 
-El workflow corre todos los días a las 07:00 UTC y también se puede lanzar a mano en Actions → «Backup de la base de datos» → Run workflow. Hasta el 10/12/2026 fallaba siempre al instalar el cliente de PostgreSQL (la imagen nueva de GitHub ya no trae `apt-key`); se corrigió fijando `ubuntu-24.04` e instalando la llave del repositorio con `signed-by`.
+La revisión corre todos los días a las 07:00 UTC: saca la copia PRE si pasaron 30 días desde la última y la copia POST solo si la huella de la base (`scripts/huella_db.sh`) cambió; si no hubo cambios, no copia nada. También se puede lanzar a mano en Actions → «Backup de la base de datos» → Run workflow. Hasta el 10/12/2026 fallaba siempre al instalar el cliente de PostgreSQL (la imagen nueva de GitHub ya no trae `apt-key`); se corrigió fijando `ubuntu-24.04` e instalando la llave del repositorio con `signed-by`.
 
 ## 4. Registro de prueba de restauración
 
