@@ -24,7 +24,7 @@ Manejo básico de un navegador y del correo electrónico. Para administradores, 
 - La administración solo está disponible para cuentas con rol de administrador.
 
 ## 5. Ingreso al sistema
-1. Abra [COMPLETAR URL].
+1. Abra https://promo-hunt-production.up.railway.app.
 2. **Registro:** pantalla «Registro»; escriba nombre, correo y contraseña.
 3. **Inicio de sesión:** pantalla «Login»; escriba correo y contraseña.
 4. **Olvidé mi contraseña:** en el login, «¿Olvidaste tu contraseña?». Escriba su correo; recibirá un mensaje con un enlace. Ábralo, escriba la nueva contraseña y confírmela.
@@ -62,7 +62,7 @@ Manejo básico de un navegador y del correo electrónico. Para administradores, 
 | 2 | Soporte técnico | Fallas del sistema, datos incorrectos | 2 días hábiles |
 | 3 | Desarrollo | Errores de código, base de datos, despliegue | 5 días hábiles |
 
-Contacto: [COMPLETAR correo / teléfono / herramienta]. Indique su nombre, correo, qué intentaba hacer y adjunte una captura del mensaje.
+Contacto: promohunt@gmail.com o +57 319 689 6747 (también están en el pie de página del sitio). Indique su nombre, correo, qué intentaba hacer y adjunte una captura del mensaje.
 
 ## 9. Mensajes de error
 Verifique cada texto contra el sistema real.
@@ -82,115 +82,113 @@ Verifique cada texto contra el sistema real.
 
 ## Anexo: capturas del sistema
 
-Reemplace cada descripción por una frase que explique la pantalla.
-
 ### 01-inicio
 
 ![01-inicio](img/01-inicio.png)
 
-[COMPLETAR descripción]
+Página de inicio: buscador, banner «Mejores juegos a mejores precios» y accesos a reseñas, reembolsos, tarjeta de regalo y servicio al cliente.
 
 ### 02-catalogo-ofertas
 
 ![02-catalogo-ofertas](img/02-catalogo-ofertas.png)
 
-[COMPLETAR descripción]
+Catálogo «Mejores opciones en descuento»: cada tarjeta muestra el juego, el porcentaje de descuento, el precio con oferta y el precio anterior; las pestañas filtran por destacados, más recientes y más vendidos.
 
 ### 03-busqueda
 
 ![03-busqueda](img/03-busqueda.png)
 
-[COMPLETAR descripción]
+Búsqueda: al escribir en el buscador aparecen sugerencias de juegos que coinciden con el texto.
 
 ### 04-detalle-juego
 
 ![04-detalle-juego](img/04-detalle-juego.png)
 
-[COMPLETAR descripción]
+Detalle de un juego: portada, fecha de lanzamiento y la oferta de cada tienda con su precio y el botón «Ver oferta», que abre la tienda.
 
 ### 05-login
 
 ![05-login](img/05-login.png)
 
-[COMPLETAR descripción]
+Inicio de sesión con correo y contraseña, opción «Recuérdame» y enlaces para recuperar la contraseña y registrarse.
 
 ### 06-login-error
 
 ![06-login-error](img/06-login-error.png)
 
-[COMPLETAR descripción]
+Inicio de sesión fallido: con datos incorrectos aparece el mensaje «Correo o contraseña incorrectos».
 
 ### 07-registro
 
 ![07-registro](img/07-registro.png)
 
-[COMPLETAR descripción]
+Registro: formulario «Crear cuenta» con nombre, correo y contraseña.
 
 ### 08-registro-exitoso
 
 ![08-registro-exitoso](img/08-registro-exitoso.png)
 
-[COMPLETAR descripción]
+Registro exitoso: el formulario confirma «Cuenta creada correctamente».
 
 ### 09-perfil
 
 ![09-perfil](img/09-perfil.png)
 
-[COMPLETAR descripción]
+Perfil del usuario: datos de la cuenta (nombre, correo, fecha de registro y rol), botón «Editar perfil», plataformas vinculadas y «Cerrar sesión».
 
 ### 10-admin-inicio
 
 ![10-admin-inicio](img/10-admin-inicio.png)
 
-[COMPLETAR descripción]
+Panel de administración: menú lateral y accesos a juegos, descuentos, desarrolladores, géneros, categorías y reseñas.
 
 ### 11-admin-juegos
 
 ![11-admin-juegos](img/11-admin-juegos.png)
 
-[COMPLETAR descripción]
+Administración de juegos: tabla con fecha, categoría, género, desarrollador, edad, modo y estado, con acciones para ver, editar y eliminar, y el botón «Agregar juego».
 
 ### 12-admin-descuentos
 
 ![12-admin-descuentos](img/12-admin-descuentos.png)
 
-[COMPLETAR descripción]
+Administración de descuentos: precio original, precio con descuento, porcentaje, ahorro, fechas y estado de cada oferta por plataforma.
 
 ### 12b-admin-descuento-automatico
 
 ![12b-admin-descuento-automatico](img/12b-admin-descuento-automatico.png)
 
-[COMPLETAR descripción]
+Agregar descuento: al escribir el precio original y el precio con descuento, el sistema calcula el porcentaje y el ahorro.
 
 ### 13-admin-desarrolladores
 
 ![13-admin-desarrolladores](img/13-admin-desarrolladores.png)
 
-[COMPLETAR descripción]
+Administración de desarrolladores: país, ciudad, fecha de fundación, sitio web, logo y descripción.
 
 ### 14-admin-generos
 
 ![14-admin-generos](img/14-admin-generos.png)
 
-[COMPLETAR descripción]
+Administración de géneros: nombre, descripción y fecha de creación, con acciones para ver, editar y eliminar.
 
 ### 15-admin-categorias
 
 ![15-admin-categorias](img/15-admin-categorias.png)
 
-[COMPLETAR descripción]
+Administración de categorías: nombre, descripción y fecha de creación de cada categoría.
 
 ### 16-admin-resenas
 
 ![16-admin-resenas](img/16-admin-resenas.png)
 
-[COMPLETAR descripción]
+Administración de reseñas: usuario, juego, título, calificación en estrellas y fecha de cada reseña.
 
 ### 17-inicio-movil
 
 ![17-inicio-movil](img/17-inicio-movil.png)
 
-[COMPLETAR descripción]
+Inicio en el celular: el menú se recoge en un botón y la barra inferior da acceso a inicio, categorías, ofertas y perfil.
 
 
 ---

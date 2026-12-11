@@ -27,19 +27,19 @@ Se ejecutan en cada push a `main`/`develop` y en cada pull request.
 **Otras evidencias**
 - Pruebas de humo contra el sistema desplegado: `tests/smoke/smoke_api.py`.
 - Pruebas de carga con Locust: `perf/locustfile.py`.
-- Evidencias guardadas del equipo: `docs/calidad/evidencia/` y `docs/manual-usuario/resultado-e2e.json` **[COMPLETAR descripción de cada una]**.
+- Evidencias guardadas del equipo: `docs/calidad/evidencia/carga-locust-50usuarios.csv` (prueba de carga del 11/11/2026: 50 usuarios, 1.550 peticiones, 0 fallas, mediana 8 ms) y `docs/manual-usuario/resultado-e2e.json` (recorrido E2E del 10/11/2026: 20 de 23 verificaciones aprobadas; fallaron las 3 de «sin errores JS ni 5xx» de visitante, usuario y admin).
 
 ## 3. Métricas monitoreadas
 
 | Métrica | Meta | Cómo se mide | Valor final |
 |---|---|---|---|
 | Errores de `ruff` | 0 | CI backend | 0 (tras corregir W292 en `auth.py`) |
-| Cobertura de pruebas | ≥ 85 % | `pytest --cov` | [COMPLETAR] |
+| Cobertura de pruebas | ≥ 85 % | `pytest --cov` | 86.92 % (75 de 75 pruebas, 10/12/2026) |
 | Vulnerabilidades altas (backend) | 0 | `pip-audit` | 0 («No known vulnerabilities found») |
 | Vulnerabilidades altas (frontend) | 0 | `npm audit` | 0 tras actualizar `react-router` (commit `9c47175`) **[VERIFICAR]** |
 | Errores de lint (frontend) | 0 | `oxlint` | 0 errores, 10 advertencias |
-| Pruebas de humo aprobadas | 100 % | `smoke_api.py` | [COMPLETAR] |
-| Defectos críticos abiertos | 0 | Informe de verificación | [COMPLETAR] |
+| Pruebas de humo aprobadas | 100 % | `smoke_api.py` | 100 % (18 de 18, contra el backend en local con la base de datos semilla, 10/12/2026) |
+| Defectos críticos abiertos | 0 | Informe de verificación | 0 (DEF-01 y DEF-03 cerrados; DEF-02 es menor y está diferido) |
 
 ## 4. Cómo ejecutar en local
 

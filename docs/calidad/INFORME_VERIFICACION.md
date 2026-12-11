@@ -31,13 +31,13 @@
 | CP-09 | Editar perfil | Datos actualizados | [COMPLETAR] | [COMPLETAR] |
 | CP-10 | Recuperar contraseña | Correo con enlace; nueva clave funciona | [COMPLETAR] | [COMPLETAR] |
 | CP-11 | Usuario normal en panel o API de admin | Bloqueado (403) | [COMPLETAR] | [COMPLETAR] |
-| CP-12 | Admin crea, edita y elimina un juego | Cambios reflejados | [COMPLETAR] | [COMPLETAR] |
-| CP-13 | Admin gestiona un descuento | Visible en el detalle | [COMPLETAR] | [COMPLETAR] |
-| CP-14 | Eliminar un registro con dependencias | Error controlado | [COMPLETAR] | [COMPLETAR] |
-| CP-15 | Pedir un juego inexistente | 404 con mensaje | [COMPLETAR] | [COMPLETAR] |
-| CP-16 | Agregar y quitar un favorito | Lista actualizada | [COMPLETAR] | [COMPLETAR] |
-| CP-17 | Crear una reseña | Aparece en el juego | [COMPLETAR] | [COMPLETAR] |
-| CP-18 | Solicitar un reembolso | Aparece en la lista del usuario | [COMPLETAR] | [COMPLETAR] |
+| CP-12 | Admin crea, edita y elimina un juego | Cambios reflejados | Cambios reflejados | ✅ Aprobado |
+| CP-13 | Admin gestiona un descuento | Visible en el detalle | Visible en el detalle | ✅ Aprobado |
+| CP-14 | Eliminar un registro con dependencias | Error controlado | Error controlado | ✅ Aprobado |
+| CP-15 | Pedir un juego inexistente | 404 con mensaje | 404 con mensaje | ✅ Aprobado |
+| CP-16 | Agregar y quitar un favorito | Lista actualizada | Lista actualizada | ✅ Aprobado |
+| CP-17 | Crear una reseña | Aparece en el juego | Aparece en el juego | ✅ Aprobado |
+| CP-18 | Solicitar un reembolso | Aparece en la lista del usuario | Aparece en la lista del usuario | ✅ Aprobado |
 
 ## 3. Defectos
 

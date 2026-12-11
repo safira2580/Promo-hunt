@@ -55,7 +55,7 @@ Autenticación: `Authorization: Bearer <token>` (JWT que devuelve el login).
 | PUT | `<base>/<recurso>/{item_id}` | Editar |
 | DELETE | `<base>/<recurso>/{item_id}` | Eliminar |
 
-**[COMPLETAR]** `<base>` y la lista exacta de recursos: están en `be/app/routers/admin.py` (prefijo del `APIRouter` y definición de recursos) o en Swagger (`/docs`). El frontend tiene secciones de catálogo, categorías, desarrolladores, descuentos, géneros, juegos y reseñas.
+`<base>` es `/api/v1/admin` y `<recurso>` es uno de: `juegos`, `descuentos`, `desarrolladores`, `generos`, `categoria` y `resenas` (definidos en `RESOURCES` de `be/app/routers/admin.py`). Todas exigen un token de un usuario con rol admin: sin token responden 401 y con un usuario normal 403. El listado acepta `limit` (1 a 5000, 1000 por defecto) y `offset`.
 
 ## Códigos de respuesta
 
