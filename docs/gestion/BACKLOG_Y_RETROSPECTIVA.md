@@ -22,9 +22,9 @@ Estado según el código de `main` (routers de `be/app`, páginas de `fe/src/pag
 | Despliegue con Docker | Completado | `be/Dockerfile`, `fe/Dockerfile`, `docker-compose.prod.yml` |
 | Integración continua y pruebas automáticas | Completado | `.github/workflows/ci.yml`, `be/app/tests`, `perf/locustfile.py` |
 | Alertas de precio, historial de precios, ventas y noticias | No alcanzado | Las tablas existen; no hay rutas ni pantallas. **[COMPLETAR motivo]** |
-| Botón de compra / «Ver oferta» a la tienda | **[COMPLETAR]** | Hubo ramas `feat/boton-comprar` y `feat/comprar-ficha` con reversiones; indique el estado real |
+| Botón de compra / «Ver oferta» a la tienda | Completado | «Ver oferta» abre la tienda del juego (`JuegoDetalle.tsx`); la compra dentro de la app (ramas `feat/boton-comprar` y `feat/comprar-ficha`) se revirtió |
 
-**Porcentaje completado** = (completadas + 0,5 × parciales) ÷ total × 100 = **[COMPLETAR]** %
+**Porcentaje completado** = (completadas + 0,5 × parciales) ÷ total × 100 = (16 + 0) ÷ 17 × 100 = **94** %
 Evidencia del tablero: **[COMPLETAR enlace GitHub Projects/Trello]**
 
 ## 2. Retrospectiva de los 4 trimestres

@@ -2,7 +2,7 @@
 
 **Objetivo.** Poner PromoHunt (frontend React, API FastAPI y PostgreSQL) en un entorno accesible por internet y verificar que funciona.
 
-**URL desplegada:** [COMPLETAR] · **Plataforma:** [COMPLETAR: Railway u otra]
+**URL desplegada:** https://promo-hunt-production.up.railway.app (API: https://lucky-unity-production-fb8a.up.railway.app) · **Plataforma:** Railway
 
 ## Componentes
 
