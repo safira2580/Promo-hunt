@@ -28,3 +28,7 @@ Cliente (React)  →  API (FastAPI)  →  PostgreSQL
 ## Dominio
 
 Juegos, descuentos, plataformas, categorías (schema SQL existente + modelos ORM alineados).
+
+---
+
+Tablas de este documento en Excel: [architecture-tablas.xlsx](architecture-tablas.xlsx)

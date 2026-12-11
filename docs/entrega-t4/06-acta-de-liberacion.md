@@ -63,4 +63,8 @@ Formalizar la liberación del sistema Promo-hunt (backend FastAPI, frontend Reac
 
 
 ---
-Volver al [índice de la entrega](README.md) · Versión Word/Excel en [originales/](originales/)
+Volver al [índice de la entrega](README.md) · Versión PDF/Excel en [originales/](originales/)
+
+---
+
+Tablas de este documento en Excel: [06-acta-de-liberacion-tablas.xlsx](06-acta-de-liberacion-tablas.xlsx)

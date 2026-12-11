@@ -59,4 +59,8 @@ Se usan después del despliegue o en versiones posteriores.
 
 
 ---
-Volver al [índice de la entrega](README.md) · Versión Word/Excel en [originales/](originales/)
+Volver al [índice de la entrega](README.md) · Versión PDF/Excel en [originales/](originales/)
+
+---
+
+Tablas de este documento en Excel: [02-metricas-de-calidad-informe-tablas.xlsx](02-metricas-de-calidad-informe-tablas.xlsx)

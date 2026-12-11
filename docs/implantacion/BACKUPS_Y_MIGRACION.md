@@ -44,3 +44,7 @@ Para el backup programado, crear el secreto `DATABASE_URL` en GitHub (Settings ‚
 - **Base nueva:** aplicar migraciones y, si hace falta, `be/cargar_esquema.py` / `be/descuentos_juegos_postgres.sql`.
 - **Datos de demostraci√≥n:** `be/sembrar_resenas_demo.py`, `llenar_resenas_steam.py`, `llenar_urls_juegos.py`.
 - **Cambio de plataforma:** `backup_db.sh` en el origen, `restore_db.sh` en el destino, actualizar `DATABASE_URL` y volver a desplegar.
+
+---
+
+Tablas de este documento en Excel: [BACKUPS_Y_MIGRACION-tablas.xlsx](BACKUPS_Y_MIGRACION-tablas.xlsx)

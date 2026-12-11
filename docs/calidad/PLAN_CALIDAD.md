@@ -60,3 +60,7 @@ BASE_URL=http://localhost:8000 python tests/smoke/smoke_api.py
 ```
 
 Guarden capturas del tablero verde de GitHub Actions y de estas ejecuciones en `docs/calidad/evidencia/`.
+
+---
+
+Tablas de este documento en Excel: [PLAN_CALIDAD-tablas.xlsx](PLAN_CALIDAD-tablas.xlsx)

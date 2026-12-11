@@ -179,5 +179,17 @@ Abre el navegador en: **http://localhost:5173**
 
 ## 9. Contacto / Autor
 
-Proyecto académico desarrollado como aplicación de descuentos en videojuegos.  
+Proyecto académico desarrollado como aplicación de descuentos en videojuegos.
+
+Integrantes:
+
+- Juan Felipe Maradey Navarro
+- Óscar Fabián Avellaneda Sandoval
+- Juan Sebastián Aguilar García
+- Ángel Sebastián Sánchez Calderón
+
 Año: 2026
+
+---
+
+Tablas de este documento en Excel: [DOCUMENTACION-tablas.xlsx](DOCUMENTACION-tablas.xlsx)

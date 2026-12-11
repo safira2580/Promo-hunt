@@ -63,3 +63,7 @@
 
 Pruebas ejecutadas / aprobadas / falladas: [COMPLETAR]
 Estado de la versión (apta / con condicionamientos): [COMPLETAR]
+
+---
+
+Tablas de este documento en Excel: [INFORME_VERIFICACION-tablas.xlsx](INFORME_VERIFICACION-tablas.xlsx)

@@ -7,7 +7,7 @@ Cierre de Etapa Lectiva: Construcción, Implantación y Calidad · ADSO 228118 �
 | Campo | Valor |
 |---|---|
 | Ficha | [COMPLETAR] |
-| Equipo | Felipe Maradey, Óscar Avellaneda, Ángel Sánchez, Sebastián Aguilar |
+| Equipo | Juan Felipe Maradey Navarro, Óscar Fabián Avellaneda Sandoval, Juan Sebastián Aguilar García, Ángel Sebastián Sánchez Calderón |
 | Stack completo | React (`fe/`) + FastAPI (`be/`) + PostgreSQL |
 | Repo URL | https://github.com/safira2580/Promo-hunt |
 | URL desplegada | [COMPLETAR] |
@@ -42,3 +42,7 @@ Escala: ✅ cumple · 🟡 parcial · 🔴 pendiente · ➖ no aplica. Ponderaci
 
 ---
 Volver al [índice de la entrega](README.md).
+
+---
+
+Tablas de este documento en Excel: [07-lista-de-chequeo-t4-tablas.xlsx](07-lista-de-chequeo-t4-tablas.xlsx)

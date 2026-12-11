@@ -36,3 +36,7 @@
 ## Plan de reversa
 
 Antes de cada despliegue, copia de la base (`scripts/backup_db.sh`). Si falla: volver a la imagen/commit anterior y, si hubo migraciones, restaurar la copia (`scripts/restore_db.sh`).
+
+---
+
+Tablas de este documento en Excel: [PLAN_IMPLANTACION-tablas.xlsx](PLAN_IMPLANTACION-tablas.xlsx)

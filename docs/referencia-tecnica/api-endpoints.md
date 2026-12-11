@@ -66,3 +66,7 @@ Autenticación: `Authorization: Bearer <token>` (JWT que devuelve el login).
 | 401 | Sin token o token inválido |
 | 403 | Sin permisos (no es admin) |
 | 404 | No encontrado |
+
+---
+
+Tablas de este documento en Excel: [api-endpoints-tablas.xlsx](api-endpoints-tablas.xlsx)

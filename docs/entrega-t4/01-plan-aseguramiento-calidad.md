@@ -10,10 +10,10 @@ Este plan aplica a todas las fases del proyecto: análisis, diseño, desarrollo,
 
 # 3. Roles y Responsabilidades
 
-Líder JUAN MARADEY ([COMPLETAR]): coordina actividades de calidad.  
-Tester OSCAR AVELLANEDA ([COMPLETAR]): ejecuta pruebas y documenta defectos.  
-Desarrollador JUAN AGUILAR ([COMPLETAR]): aplica buenas prácticas y corrige errores.  
-Product Owner ANGEL SANCHEZ([COMPLETAR]): valida resultados y aprueba versiones.
+Líder Juan Felipe Maradey Navarro ([COMPLETAR]): coordina actividades de calidad.  
+Tester Óscar Fabián Avellaneda Sandoval ([COMPLETAR]): ejecuta pruebas y documenta defectos.  
+Desarrollador Juan Sebastián Aguilar García ([COMPLETAR]): aplica buenas prácticas y corrige errores.  
+Product Owner Ángel Sebastián Sánchez Calderón ([COMPLETAR]): valida resultados y aprueba versiones.
 
 # 4. Criterios de Calidad
 
@@ -55,4 +55,4 @@ Antes de la liberación final se presenta el informe de cobertura (86.92%, 75 pr
 
 
 ---
-Volver al [índice de la entrega](README.md) · Versión Word/Excel en [originales/](originales/)
+Volver al [índice de la entrega](README.md) · Versión PDF/Excel en [originales/](originales/)
