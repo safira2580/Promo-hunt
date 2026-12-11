@@ -1,0 +1,33 @@
+Prueba de backups pre y post migración — Promo-hunt
+Fecha: 11/12/2026 12:46:30 (hora de Colombia)
+Base: promohunt_migracion (PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) local, esquema + datos semilla, en estado de la migración 004)
+Migración aplicada: be/migrations/005_resenas_like_steam.sql (python be/aplicar_migraciones.py)
+
+### 1. Backup manual ANTES de migrar
+$ BACKUP_ETIQUETA=pre-migracion-manual ./scripts/backup_db.sh docs/implantacion/evidencia-backups
+Copia creada: docs/implantacion/evidencia-backups/promohunt_pre-migracion-manual_2026-12-11_124630.dump (60K)
+
+### 2 y 3. Migración con backups automáticos antes y después
+$ ./scripts/migrar_con_backup.sh docs/implantacion/evidencia-backups
+== 1/3 Copia antes de migrar
+Copia creada: docs/implantacion/evidencia-backups/promohunt_pre-migracion-auto_2026-12-11_124632.dump (60K)
+== 2/3 Migraciones
+OK  003_url_juego.sql
+OK  004_calificacion_tienda.sql
+OK  005_resenas_like_steam.sql
+Migraciones aplicadas.
+== 3/3 Copia después de migrar
+Copia creada: docs/implantacion/evidencia-backups/promohunt_post-migracion-auto_2026-12-11_124633.dump (60K)
+Listo: copias pre y post en docs/implantacion/evidencia-backups
+
+### 4. Backup manual DESPUÉS de migrar
+$ BACKUP_ETIQUETA=post-migracion-manual ./scripts/backup_db.sh docs/implantacion/evidencia-backups
+Copia creada: docs/implantacion/evidencia-backups/promohunt_post-migracion-manual_2026-12-11_124636.dump (60K)
+
+### Verificación: cada copia se restauró en una base nueva
+- promohunt_post-migracion-auto_2026-12-11_124633.dump: restaurada en 0.09s · 17 tablas · 121 filas · columnas votos_positivos/votos_negativos: sí · puntuacion admite NULL: sí
+- promohunt_post-migracion-manual_2026-12-11_124636.dump: restaurada en 0.08s · 17 tablas · 121 filas · columnas votos_positivos/votos_negativos: sí · puntuacion admite NULL: sí
+- promohunt_pre-migracion-auto_2026-12-11_124632.dump: restaurada en 0.08s · 17 tablas · 121 filas · columnas votos_positivos/votos_negativos: no · puntuacion admite NULL: no
+- promohunt_pre-migracion-manual_2026-12-11_124630.dump: restaurada en 0.09s · 17 tablas · 121 filas · columnas votos_positivos/votos_negativos: no · puntuacion admite NULL: no
+
+Resultado: las copias pre no tienen los cambios de la migración 005 y las post sí; las cuatro se restauran sin errores y conservan las 17 tablas y las 121 filas de la base original.
