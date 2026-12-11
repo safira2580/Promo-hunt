@@ -1,0 +1,62 @@
+name: Migrar la base de datos
+
+# Cuando se une a main una migración nueva (be/migrations/*.sql), la aplica a la base
+# de producción con copia PRE antes y copia POST después (scripts/migrar_con_backup.sh).
+# Si la migración falla, se detiene y la copia PRE queda guardada para restaurar.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "be/migrations/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: base-de-datos-produccion
+  cancel-in-progress: false
+
+jobs:
+  migrar:
+    runs-on: ubuntu-24.04
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Revisar secretos
+        run: |
+          [ -n "$DATABASE_URL" ] || { echo "::error::Falta el secreto DATABASE_URL"; exit 1; }
+          [ -n "$BACKUP_PASSPHRASE" ] || { echo "::error::Falta el secreto BACKUP_PASSPHRASE"; exit 1; }
+
+      - name: Instalar cliente de PostgreSQL 18
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-18
+          echo "/usr/lib/postgresql/18/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar psycopg2
+        run: pip install psycopg2-binary
+
+      - name: Copia PRE, migraciones y copia POST
+        run: bash scripts/migrar_con_backup.sh backups
+
+      - name: Guardar copias (90 días)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: promohunt-migracion-${{ github.run_number }}
+          path: backups/*.dump.gpg
+          retention-days: 90
+          if-no-files-found: warn

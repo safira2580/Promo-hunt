@@ -7,7 +7,9 @@ if not url or "TU_DATABASE_URL" in url:
 carpeta = Path(__file__).parent / "migrations"
 with psycopg2.connect(url, client_encoding="UTF8") as conn:
     with conn.cursor() as cur:
-        for n in ["003_url_juego.sql", "004_calificacion_tienda.sql", "005_resenas_like_steam.sql", "006_sincronizar_secuencias.sql"]:
-            cur.execute((carpeta / n).read_text(encoding="utf-8"))
-            print("OK ", n)
+        # Desde la 003 en adelante, en orden. Toda migración nueva debe ser idempotente
+        # (IF NOT EXISTS, etc.), porque este script las vuelve a aplicar todas cada vez.
+        for archivo in sorted(p for p in carpeta.glob("*.sql") if p.name >= "003"):
+            cur.execute(archivo.read_text(encoding="utf-8"))
+            print("OK ", archivo.name)
 print("Migraciones aplicadas.")
