@@ -1,5 +1,7 @@
 # Estrategia de copias de seguridad y migración
 
+Paso a paso para el equipo: [Manual de backups (PDF)](Manual-de-backups-PromoHunt.pdf).
+
 ## 1. Qué se respalda
 
 | Elemento | Dónde vive | Cómo se respalda |
