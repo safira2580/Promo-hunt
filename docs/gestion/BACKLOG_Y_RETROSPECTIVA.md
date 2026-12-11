@@ -40,10 +40,10 @@ Temas con evidencia en el repositorio: la migración de Flask a FastAPI y la res
 
 ## 3. Reflexión final por integrante
 
-- Juan Felipe Maradey Navarro: [COMPLETAR]
-- Óscar Fabián Avellaneda Sandoval: [COMPLETAR]
-- Ángel Sebastián Sánchez Calderón: [COMPLETAR]
-- Juan Sebastián Aguilar García: [COMPLETAR]
+- **Juan Felipe Maradey Navarro:** Mi reflexión final es que, gracias al trabajo en equipo, aprendí a convivir con mis compañeros y a trabajar en conjunto para lograr las metas que debíamos alcanzar. Aprendí a mejorar personalmente y a ayudar a mis compañeros a que también mejoraran. Aprendí habilidades de liderazgo, a ser comprometido con mis objetivos y a coordinar a compañeros en un grupo de trabajo.
+- **Óscar Fabián Avellaneda Sandoval:** Aprendí a no trabajar solo, ya que sería demasiado trabajo para una sola persona y, si no conoce el tema, puede que al intentar hacerlo solo genere demasiados errores. También aprendí que, cuando estoy programando o revisando y veo un error, en vez de continuar y decir que lo resuelvo después, es mejor tomar un momento, pensar y arreglar ese error antes de que arruine todo el proyecto.
+- **Ángel Sebastián Sánchez Calderón:** Mi reflexión final es que aprendí a trabajar en equipo, ya que todos hicimos y aportamos al proyecto, así haya sido una parte muy pequeña. De cierta manera, todo este proceso de formación de este año me hizo madurar y hacerme más responsable, ya sea con la entrega de trabajos o con las llegadas tarde, que era lo que más me pasaba en el colegio. También el SENA me ayudó a prepararme para mi vida laboral, ya que aprendí muchas cosas más profesionales que en el colegio, donde se explicaban cosas básicas. Por el tiempo no pudimos terminar algunos temas que quedaron pendientes.
+- **Juan Sebastián Aguilar García:** Entendí lo que es el trabajo en equipo: saber que, sin importar lo que tengas que hacer, muchas veces debes depender de otros en ciertas cosas, y eso hace que todos dejan stduarse para mejorar en el trabajo y como personas. También todo lo que se tuvo que aprender para poder sacar este proyecto adelante, desde lenguajes y documentos hasta errores que uno debe aprender a corregir por sí mismo para mejorar en el área que tanto quiere.
 
 ---
 
