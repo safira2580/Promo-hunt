@@ -4,7 +4,7 @@
 
 | Elemento | Dónde vive | Cómo se respalda |
 |---|---|---|
-| Base de datos PostgreSQL 17 | Plataforma / Docker | `pg_dump` (`scripts/backup_db.sh`) |
+| Base de datos PostgreSQL (18.7 en Railway, 17 en el Docker local) | Plataforma / Docker | `pg_dump` (`scripts/backup_db.sh`) |
 | Código | GitHub (`safira2580/Promo-hunt`) | Repositorio |
 | Variables de entorno y secretos | Plataforma / `.env` | Copia cifrada fuera del repositorio. Nunca en Git |
 | Imágenes de juegos del frontend | `fe/src` (en el repositorio) | Repositorio |
@@ -78,7 +78,7 @@ Base de prueba local `promohunt_migracion` (PostgreSQL 16, esquema y datos semil
 
 Cada copia pesa unos 57 KB y se restauró en menos de 0,1 s en una base nueva.
 
-Pendiente: repetir la prueba con una copia real de producción cuando el workflow genere la primera (`pg_dump` 17 contra la base de Railway).
+Pendiente: repetir la prueba con una copia real de producción cuando el workflow genere la primera (`pg_dump` 18 contra la base de Railway, que usa PostgreSQL 18.7: un `pg_dump` más viejo se niega a copiarla).
 
 ## 5. Migración de datos y esquema
 
